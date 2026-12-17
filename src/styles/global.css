@@ -1,0 +1,98 @@
+/* Design tokens taken from the Figma file. Optum Sans and Enterprise Sans are
+   licensed brand fonts: they are used when installed, with system fallbacks. */
+:root {
+  --font-body: 'Optum Sans', 'Enterprise Sans VF', 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-title: 'Enterprise Sans VF', 'Optum Sans', 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-chart: Arial, Helvetica, sans-serif;
+
+  --color-page-bg: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #fafafa;
+  --color-border: #e5e5e6;
+  --color-text: #323334;
+  --color-text-strong: #3d3c38;
+  --color-text-body: #4b4d4f;
+  --color-text-muted: #626262;
+  --color-text-secondary: #626d8a;
+  --color-axis-label: #485257;
+  --color-axis-category: #606e74;
+  --color-gridline: #e8e9ea;
+  --color-interactive: #196ecf;
+  --color-positive: #03ab03;
+
+  --radius-card: 12px;
+  --shadow-sm: 0 1px 2px 0 #00000d0d;
+  --shadow-md: 0 4px 6px -1px #00001a1a, 0 2px 4px -1px #00000f1a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-page-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  display: block;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.icon-button:focus-visible,
+.link-button:focus-visible {
+  outline: 2px solid #2169d9;
+  outline-offset: 2px;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-interactive);
+  cursor: pointer;
+}
+
+.link-button:hover {
+  text-decoration: underline;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

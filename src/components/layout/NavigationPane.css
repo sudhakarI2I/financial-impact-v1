@@ -1,0 +1,335 @@
+.nav-pane {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: calc(100vh - 48px);
+  min-height: 560px;
+  padding: 16px 0 36px;
+  background: #f4f4f4;
+  border: 1px solid var(--color-border);
+}
+
+.nav-pane__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;
+}
+
+.nav-pane__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+/* Figma "Layout Action": 24px button at left 279 / top 15, icon rotated 90deg. */
+.nav-pane__toggle {
+  position: absolute;
+  top: -1px;
+  left: 279px;
+  width: 24px;
+  height: 24px;
+}
+
+.nav-pane__toggle img {
+  transform: rotate(90deg);
+}
+
+/* Collapsed rail — Figma 11:10289, 48px wide on the page background with a 1px right edge.
+   Every icon is centred in the rail. Positions from the rail top: dashboard icon box 32px at y=10,
+   expand button 32px at y=61, 48x38 items at y=112, 158, 197, 236, 275, separator at y=325. */
+.nav-rail {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  width: 48px;
+  height: calc(100vh - 48px);
+  min-height: 560px;
+  background: var(--color-page-bg);
+  border-right: 1px solid #e6e7e8;
+  z-index: 2;
+}
+
+.nav-rail__brand,
+.nav-rail__expand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 8px;
+}
+
+.nav-rail__brand {
+  margin-top: 10px;
+}
+
+.nav-rail__expand {
+  margin-top: 19px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.nav-rail__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 19px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-rail__list > li:first-child {
+  margin-bottom: 7px;
+}
+
+.nav-rail__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 38px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav-rail__expand:hover,
+.nav-rail__item:hover {
+  background: #e8eaed;
+}
+
+.nav-rail__expand:focus-visible,
+.nav-rail__item:focus-visible {
+  outline: 2px solid var(--color-interactive);
+  outline-offset: -2px;
+}
+
+.nav-rail__separator {
+  width: 32px;
+  margin: 12px 0 0 8px;
+  border: 0;
+  border-top: 1px solid #f9fafb;
+}
+
+.nav-pane__content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.nav-pane__search {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 32px 16px;
+}
+
+.nav-pane__search-label {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text-secondary);
+}
+
+.nav-pane__search-field {
+  position: relative;
+  height: 36px;
+}
+
+.nav-pane__search-icon {
+  position: absolute;
+  top: 10px;
+  left: 9px;
+  pointer-events: none;
+}
+
+.nav-pane__search-field input {
+  width: 100%;
+  height: 100%;
+  padding: 0 8px 0 32px;
+  border: 1px solid #8891aa;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: inset 0 2px 6px 0 #8c94a829;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #0f0f59;
+}
+
+.nav-pane__search-field input::placeholder {
+  color: #8891aa;
+}
+
+.nav-pane__search-field input:focus {
+  outline: 2px solid #2169d9;
+  outline-offset: 1px;
+}
+
+.nav-pane__list,
+.nav-pane__sublist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 24px;
+  border: 0;
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: #eaecef;
+}
+
+.nav-item:focus-visible {
+  outline: 2px solid #2169d9;
+  outline-offset: -2px;
+}
+
+.nav-item--group {
+  gap: 8px;
+}
+
+.nav-item__caret,
+.nav-item__icon {
+  display: inline-flex;
+  padding: 2px;
+}
+
+.nav-item__caret img {
+  transition: transform 0.15s ease;
+}
+
+.nav-item__caret--closed img {
+  transform: rotate(-90deg);
+}
+
+.nav-item--sub {
+  padding: 8px 8px 8px 104px;
+  white-space: nowrap;
+}
+
+.nav-item--active {
+  background: #e9f1ff;
+  border-color: #0c55b8;
+  color: #00184d;
+}
+
+.nav-item--active:hover {
+  background: #e9f1ff;
+}
+
+.nav-pane__empty {
+  padding: 8px 24px;
+  color: var(--color-text-secondary);
+}
+
+.nav-pane__footer {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #e2e8f0;
+}
+
+.nav-pane__footer-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 239px;
+  padding: 9px 16px;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  line-height: 20px;
+  color: #64748b;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-pane__footer-link:hover {
+  color: var(--color-text);
+}
+
+.nav-pane__version {
+  margin: 0;
+  padding: 12px 16px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 10px;
+  line-height: 13.333px;
+  color: #94a3b8;
+}
+
+.nav-pane__version span {
+  color: #90a1b9;
+}
+
+@media (max-width: 960px) {
+  .nav-pane {
+    position: static;
+    height: auto;
+    min-height: 0;
+  }
+
+  /* Small screens: the rail lies flat across the top of the page. */
+  .nav-rail {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: 4px 8px;
+  }
+
+  .nav-rail {
+    flex-direction: row;
+  }
+
+  .nav-rail__brand,
+  .nav-rail__expand,
+  .nav-rail__list {
+    margin: 0;
+  }
+
+  .nav-rail__list > li:first-child {
+    margin-bottom: 0;
+  }
+
+  .nav-rail__item {
+    width: 38px;
+  }
+
+  .nav-rail__list {
+    flex-direction: row;
+  }
+
+  .nav-rail__separator {
+    display: none;
+  }
+}

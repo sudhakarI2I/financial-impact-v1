@@ -1,0 +1,74 @@
+.funding-type__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px 80px;
+  padding: 0 0 28px;
+}
+
+/* Figma "results-visualiser-card": 319px wide, 48px rows, 12px radius. */
+.funding-type__table {
+  width: 319px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: var(--font-title);
+  font-size: 13px;
+}
+
+.funding-type__table td,
+.funding-type__table th {
+  height: 48px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 400;
+  text-align: left;
+  color: var(--color-text);
+}
+
+.funding-type__table tfoot td,
+.funding-type__table tfoot th {
+  border-bottom: 0;
+}
+
+.funding-type__table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.funding-type__table tbody tr.is-active {
+  background: #f4f6f8;
+}
+
+.funding-type__num {
+  width: 30px;
+  padding-left: 16px !important;
+  color: var(--color-text-muted) !important;
+}
+
+.funding-type__name {
+  width: 117px;
+}
+
+.funding-type__table tfoot .funding-type__name {
+  font-weight: 700;
+}
+
+.funding-type__amount {
+  width: 84px;
+  text-align: center !important;
+  font-weight: 700 !important;
+  color: #0c55b8 !important;
+}
+
+.funding-type__share {
+  width: 70px;
+  text-align: center !important;
+}
+
+.funding-type__share--total {
+  font-weight: 700 !important;
+  color: #0c55b8 !important;
+}

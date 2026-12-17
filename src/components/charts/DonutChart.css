@@ -1,0 +1,27 @@
+.donut-chart {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.donut-chart__slice {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.donut-chart__slice--dimmed {
+  opacity: 0.4;
+}
+
+.donut-chart__label text,
+.donut-chart__center text {
+  font-family: var(--font-title);
+  font-size: 12px;
+  fill: var(--color-text);
+}
+
+.donut-chart__center-value {
+  font-weight: 700;
+  font-size: 14px;
+}

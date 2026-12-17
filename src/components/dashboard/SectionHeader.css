@@ -1,0 +1,21 @@
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 28px;
+}
+
+.section-header__title {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.section-header__menu {
+  width: 24px;
+  height: 24px;
+}

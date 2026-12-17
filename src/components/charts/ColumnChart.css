@@ -1,0 +1,148 @@
+.column-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.column-chart__body {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+
+.column-chart__axis {
+  position: relative;
+  flex-shrink: 0;
+  min-width: 40px;
+}
+
+.column-chart__axis--right {
+  min-width: 25px;
+}
+
+.column-chart__tick {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  font-family: var(--font-chart);
+  font-size: 12px;
+  line-height: 12px;
+  color: var(--color-axis-label);
+  white-space: nowrap;
+}
+
+.column-chart__axis--right .column-chart__tick {
+  right: auto;
+  left: 0;
+}
+
+.column-chart__plot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.column-chart__svg {
+  display: block;
+  overflow: visible;
+}
+
+.column-chart__gridline {
+  stroke: var(--color-gridline);
+  stroke-width: 1;
+}
+
+.column-chart__hover {
+  fill: rgba(50, 51, 52, 0.04);
+}
+
+.column-chart__svg rect {
+  transition: opacity 0.15s ease;
+}
+
+.column-chart__bar--dimmed {
+  opacity: 0.45;
+}
+
+.column-chart__xaxis {
+  position: relative;
+  height: 18px;
+  margin-top: 6px;
+}
+
+.column-chart__xlabel {
+  position: absolute;
+  top: 0;
+  padding: 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-family: var(--font-chart);
+  font-size: 12px;
+  line-height: 12px;
+  color: var(--color-axis-category);
+}
+
+.column-chart__xaxis--small .column-chart__xlabel {
+  font-size: 10px;
+}
+
+.column-chart__xaxis--large {
+  height: 21px;
+}
+
+.column-chart__xaxis--large .column-chart__xlabel {
+  font-family: var(--font-title);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.column-chart__xaxis--wrap {
+  height: 42px;
+}
+
+.column-chart__xaxis--wrap .column-chart__xlabel {
+  padding: 0 14px;
+  white-space: normal;
+  font-family: var(--font-title);
+  line-height: 1.5;
+  color: var(--color-text-body);
+}
+
+.column-chart__tooltip {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -100%);
+  min-width: 140px;
+  padding: 5px 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+}
+
+.column-chart__tooltip p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.column-chart__tooltip-title {
+  font-weight: 700;
+}
+
+.column-chart__tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.column-chart__tooltip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}

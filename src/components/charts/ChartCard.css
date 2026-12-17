@@ -1,0 +1,60 @@
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+}
+
+/* "Savings by Market" uses an outlined card with a smaller radius. */
+.chart-card--outlined {
+  border: 0.683px solid #cbcccd;
+  border-radius: 6px;
+}
+
+/* "Savings by Analytics" has square corners in the design. */
+.chart-card--flat {
+  border-radius: 0;
+}
+
+.chart-card:fullscreen {
+  overflow: auto;
+}
+
+.chart-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.chart-card__heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.chart-card__title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+  color: var(--color-text);
+}
+
+.chart-card__subtitle {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-body);
+}
+
+.chart-card__actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 3px;
+}

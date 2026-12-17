@@ -1,0 +1,26 @@
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+
+.page-header__title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--color-text);
+}
+
+.page-header__meta {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-body);
+}
+
+.page-header__refresh {
+  color: var(--color-interactive);
+}

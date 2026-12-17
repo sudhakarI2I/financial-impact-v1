@@ -1,0 +1,81 @@
+/* Figma "Frame 3": 16px between the title, sections and chart stack; 24px between charts. */
+.financial-impact {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1032px;
+}
+
+.financial-impact__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.financial-impact__charts {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Nav collapsed — Figma 11:8388: content grows to 1296px, the KPI grid keeps its 1031px width,
+   and charts sit two per row (638px cells, 16px gaps). */
+.financial-impact--wide {
+  max-width: 1296px;
+}
+
+.financial-impact--wide .kpi-grid {
+  max-width: 1032px;
+}
+
+.financial-impact--wide .financial-impact__charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.financial-impact--wide .financial-impact__span {
+  grid-column: 1 / -1;
+}
+
+/* Figma 11:9901: in the half-width cell the category legend runs in centred rows under the donut. */
+.financial-impact--wide .analytic-category__body {
+  gap: 16px;
+  min-height: 0;
+  padding-bottom: 8px;
+}
+
+.financial-impact--wide .analytic-category__legend {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  width: 460px;
+  max-width: 100%;
+}
+
+/* The funding-type donut and table share a half-width cell, as in the design. */
+.financial-impact--wide .funding-type__body {
+  flex-wrap: nowrap;
+  gap: 16px;
+}
+
+.financial-impact--wide .funding-type__body .donut-chart {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.financial-impact--wide .funding-type__table {
+  flex: 0 0 auto;
+  width: 260px;
+}
+
+@media (max-width: 1100px) {
+  .financial-impact--wide .financial-impact__charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .financial-impact--wide .funding-type__body {
+    flex-wrap: wrap;
+  }
+}
