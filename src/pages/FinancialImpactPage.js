@@ -86,7 +86,7 @@ export default function FinancialImpactPage({ wide = false }) {
             ticks={quarterlySavingsByService.ticks}
             stacked
             bandWidth={181}
-            barWidth={97}
+            barWidth={60}
             xLabelVariant="small"
           />
         </ChartCard>

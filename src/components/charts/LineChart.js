@@ -29,9 +29,9 @@ function Marker({ type, x, y, color, size = 12 }) {
 
 /**
  * Multi-series line chart with shape markers (Monthly Savings Trend).
- * Markers are drawn on every `markerEvery` point starting at `markerOffset`, as in the design.
+ * Markers are drawn on every `markerEvery` point starting at `markerOffset` (the design marks every month).
  */
-export default function LineChart({ categories, series, ticks, markerEvery = 2, markerOffset = 1, valueFormat = formatMillions }) {
+export default function LineChart({ categories, series, ticks, markerEvery = 1, markerOffset = 0, valueFormat = formatMillions }) {
   const [plotRef, width] = useElementWidth();
   const [hovered, setHovered] = useState(null);
   const scale = useMemo(() => createTickScale(ticks), [ticks]);
@@ -77,7 +77,7 @@ export default function LineChart({ categories, series, ticks, markerEvery = 2, 
               <g key={s.key} className={hovered !== null ? 'line-chart__series--active' : undefined}>
                 <path d={s.d} fill="none" stroke={s.color} strokeWidth="2" strokeLinejoin="round" />
                 {s.points.map(([x, y], index) =>
-                  (index - markerOffset) % markerEvery === 0 && index >= markerOffset && index < s.points.length - 1 ? (
+                  (index - markerOffset) % markerEvery === 0 && index >= markerOffset ? (
                     <Marker key={index} type={s.marker} x={x} y={y} color={s.color} />
                   ) : null,
                 )}

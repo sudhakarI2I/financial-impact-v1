@@ -147,14 +147,14 @@ export const monthlySavingsTrend = {
       name: 'Total Savings',
       color: COLORS.vizTeal,
       marker: 'circle',
-      values: [1.34, 1.24, 1.44, 1.64, 1.64, 1.64, 1.59, 1.55, 1.58, 1.6, 1.48, 1.36, 1.36],
+      values: [1.31, 1.26, 1.34, 1.57, 1.64, 1.64, 1.59, 1.56, 1.57, 1.6, 1.44, 1.36, 1.36],
     },
     {
       key: 'prepay',
       name: 'Pre-Pay',
       color: COLORS.vizPink,
       marker: 'square',
-      values: [1.1, 0.91, 1.03, 1.15, 1.16, 1.16, 1.23, 1.29, 1.28, 1.27, 1.21, 1.16, 1.16],
+      values: [1.02, 0.94, 1.0, 1.12, 1.14, 1.14, 1.23, 1.29, 1.28, 1.26, 1.22, 1.14, 1.14],
     },
     {
       key: 'postpay',
@@ -250,29 +250,9 @@ export const savingsByAnalytics = {
 };
 
 export const navigation = {
-  title: 'Dashboards',
-  groups: [
-    {
-      id: 'dashboards',
-      label: 'Dashboards',
-      icon: 'report',
-      expandable: true,
-      children: [
-        { id: 'financial-impact', label: 'Financial Impact' },
-        { id: 'delivery-performance', label: 'Delivery Performance' },
-        { id: 'provider-billing-trends', label: 'Provider Billing Trends' },
-        { id: 'claims-overview', label: 'Claims Overview' },
-        { id: 'insights-assistant', label: 'Reporting & Insights Assistant' },
-      ],
-    },
-    { id: 'provider-summary', label: 'Provider Summary', icon: 'provider' },
-    { id: 'claim-summary', label: 'Claim Summary', icon: 'chart' },
-    { id: 'analytics-summary', label: 'Analytics Summary', icon: 'pulse' },
+  title: 'Payment Integrity',
+  items: [
+    { id: 'financial-impact', label: 'Financial Impact', path: '/financial-impact' },
+    { id: 'claims-summary', label: 'Claims Summary', path: '/claims-summary' },
   ],
-  footerLinks: [
-    { id: 'guides', label: 'Guides', icon: 'guides' },
-    { id: 'support', label: 'Support', icon: 'support' },
-    { id: 'feedback', label: 'Feedback', icon: 'feedback' },
-  ],
-  version: 'v1.1.1',
 };
