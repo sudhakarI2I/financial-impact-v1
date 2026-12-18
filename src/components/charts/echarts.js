@@ -1,10 +1,28 @@
 // Tree-shaken ECharts build: only the chart types and components this dashboard uses are bundled.
 import * as echarts from 'echarts/core';
 import { BarChart, CustomChart, LineChart, MapChart, PieChart } from 'echarts/charts';
-import { GraphicComponent, GridComponent, TooltipComponent } from 'echarts/components';
+import {
+  GraphicComponent,
+  GridComponent,
+  LegendComponent,
+  TooltipComponent,
+  VisualMapPiecewiseComponent,
+} from 'echarts/components';
 import { SVGRenderer } from 'echarts/renderers';
 
-echarts.use([BarChart, LineChart, PieChart, MapChart, CustomChart, GridComponent, TooltipComponent, GraphicComponent, SVGRenderer]);
+echarts.use([
+  BarChart,
+  LineChart,
+  PieChart,
+  MapChart,
+  CustomChart,
+  GridComponent,
+  TooltipComponent,
+  GraphicComponent,
+  LegendComponent,
+  VisualMapPiecewiseComponent,
+  SVGRenderer,
+]);
 
 export default echarts;
 

@@ -38,20 +38,11 @@
   grid-column: 1 / -1;
 }
 
-/* Figma 11:9901: in the half-width cell the category legend runs in centred rows under the donut. */
+/* Figma 11:9901: in the half-width cell the category legend runs in centred rows under the donut
+   (DonutChart moves its ECharts legend there by itself when the cell is too narrow for it beside). */
 .financial-impact--wide .analytic-category__body {
-  gap: 16px;
   min-height: 0;
   padding-bottom: 8px;
-}
-
-.financial-impact--wide .analytic-category__legend {
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 16px;
-  width: 460px;
-  max-width: 100%;
 }
 
 /* The funding-type donut and table share a half-width cell, as in the design. */

@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { createTickScale, formatMillions, formatTick, useElementWidth } from '../../utils/chartUtils.js';
 import EChart from './EChart.js';
 import { cssVar, escapeHtml, tooltipBase } from './echarts.js';
-import Legend from './Legend.js';
 import './ColumnChart.css';
 
 const TOP_PAD = 6; // first gridline sits in the middle of a 12px row (Figma "Gridline Container")
@@ -10,6 +9,7 @@ const BAND_PADDING = 6; // Figma bars use px-[6px] inside each band
 const LEFT_AXIS = 48; // 40px tick column + 8px gap
 const RIGHT_AXIS = 33; // 25px tick column + 8px gap
 const LABEL_GAP = 6;
+const LEGEND_HEIGHT = 18;
 
 const X_LABELS = {
   default: { height: 18, fontSize: 12, font: '--font-chart', color: '--color-axis-category', padding: 6 },
@@ -26,6 +26,7 @@ const X_LABELS = {
  * bandWidth: max px per category band; bands are left-aligned like the design.
  * barWidth: fixed px per bar; omit to fill the band.
  * trendSeries: key of a series whose bar tops are joined by a teal trend line.
+ * legend: ECharts legend under the plot (only drawn for more than one series).
  * lineSeries: { key, name, color, max, values } drawn as a smooth line on the right-hand axis (0..max),
  *   used with rightTicks.
  */
@@ -43,14 +44,15 @@ export default function ColumnChart({
   trendSeries,
   xLabelVariant = 'default',
   legend = true,
-  extraLegend = [],
   lineSeries,
 }) {
   const [wrapRef, width] = useElementWidth();
   const [hovered, setHovered] = useState(null);
   const scale = useMemo(() => createTickScale(ticks), [ticks]);
   const label = X_LABELS[xLabelVariant] || X_LABELS.default;
-  const height = TOP_PAD + plotHeight + LABEL_GAP + label.height + 8;
+  const showLegend = legend && series.length > 1;
+  const legendTop = TOP_PAD + plotHeight + LABEL_GAP + label.height + 8 + 8;
+  const height = showLegend ? legendTop + LEGEND_HEIGHT : legendTop - 8;
 
   const option = useMemo(() => {
     const last = ticks.length - 1;
@@ -79,6 +81,7 @@ export default function ColumnChart({
       xAxisIndex: 1,
       yAxisIndex: 1,
       name: s.name,
+      color: s.color,
       stack: stacked ? 'total' : undefined,
       barWidth: barW,
       barGap: '0%',
@@ -129,6 +132,8 @@ export default function ColumnChart({
     if (lineSeries) {
       extras.push({
         type: 'custom',
+        name: lineSeries.name,
+        color: lineSeries.color,
         silent: true,
         z: 4,
         xAxisIndex: 1,
@@ -231,9 +236,27 @@ export default function ColumnChart({
           return `<div class="chart-tooltip"><p class="chart-tooltip__title">${escapeHtml(categories[index])}</p>${rows.join('')}</div>`;
         },
       }),
+      legend: showLegend
+        ? {
+            show: true,
+            selectedMode: false,
+            padding: 0,
+            left: 'center',
+            top: legendTop,
+            icon: 'circle',
+            itemWidth: 10,
+            itemHeight: 10,
+            itemGap: 6,
+            textStyle: { fontFamily: tickLabel.fontFamily, fontSize: 12, lineHeight: 18, color: tickLabel.color },
+            data: [
+              ...series.map((s) => ({ name: s.name, itemStyle: { color: s.color } })),
+              ...(lineSeries ? [{ name: lineSeries.name, itemStyle: { color: lineSeries.color } }] : []),
+            ],
+          }
+        : { show: false },
       series: [...bars, ...extras],
     };
-  }, [width, categories, series, ticks, scale, tickFormat, valueFormat, rightTicks, stacked, plotHeight, bandWidth, barWidth, trendSeries, label, lineSeries, hovered]);
+  }, [width, categories, series, ticks, scale, tickFormat, valueFormat, rightTicks, stacked, plotHeight, bandWidth, barWidth, trendSeries, label, lineSeries, hovered, showLegend, legendTop]);
 
   const events = useMemo(
     () => ({
@@ -246,18 +269,11 @@ export default function ColumnChart({
     [],
   );
 
-  const legendItems = legend && series.length > 1
-    ? [...series.map((s) => ({ key: s.key, name: s.name, color: s.color })),
-        ...(lineSeries ? [{ key: lineSeries.key, name: lineSeries.name, color: lineSeries.color }] : []),
-        ...extraLegend]
-    : null;
-
   return (
     <div className="column-chart">
       <div className="column-chart__plot" ref={wrapRef}>
         {width > 0 && <EChart option={option} onEvents={events} style={{ height }} ariaLabel="Column chart" />}
       </div>
-      {legendItems && <Legend items={legendItems} />}
       <table className="visually-hidden">
         <caption>Chart data</caption>
         <thead>

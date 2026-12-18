@@ -1,50 +1,6 @@
-.choropleth {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
+/* Map width matches the Figma frame; the tier legend is the chart's own ECharts visualMap. */
 .choropleth__plot {
   position: relative;
   width: min(832px, 100%);
   margin: 0 auto;
-}
-
-/* Same aspect as the us-atlas 975x610 projection box. */
-.choropleth__chart {
-  aspect-ratio: 975 / 610;
-}
-
-/* Legend — Figma: 22px rounded swatches with a 1px tier border, 20px label text. */
-.choropleth__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 16px;
-  margin: 0;
-  padding: 0 0 0 24px;
-  list-style: none;
-}
-
-.choropleth__legend li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.4;
-  color: #5a6474;
-  cursor: default;
-  transition: opacity 0.15s ease;
-}
-
-.choropleth__legend li.is-dimmed {
-  opacity: 0.4;
-}
-
-.choropleth__swatch {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  border: 1px solid transparent;
-  border-radius: 4px;
 }

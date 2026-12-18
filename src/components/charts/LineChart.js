@@ -2,9 +2,6 @@ import { useMemo, useState } from 'react';
 import { createTickScale, formatMillions } from '../../utils/chartUtils.js';
 import EChart from './EChart.js';
 import { cssVar, escapeHtml, tooltipBase } from './echarts.js';
-import lineTotalIcon from '../../assets/legend/line-total.svg';
-import linePrepayIcon from '../../assets/legend/line-prepay.svg';
-import linePostpayIcon from '../../assets/legend/line-postpay.svg';
 import './LineChart.css';
 
 const TOP_PAD = 9;
@@ -12,12 +9,8 @@ const ROW_GAP = 32; // distance between y gridlines in the design
 const PLOT_LEFT = 46; // 34px tick column + 12px gap
 const LABEL_GAP = 16;
 const LABEL_HEIGHT = 21;
-
-const LEGEND_ICONS = {
-  circle: lineTotalIcon,
-  square: linePrepayIcon,
-  triangle: linePostpayIcon,
-};
+const LEGEND_GAP = 24;
+const LEGEND_HEIGHT = 18;
 
 const SYMBOLS = { circle: 'circle', square: 'rect', triangle: 'triangle' };
 
@@ -43,7 +36,8 @@ export default function LineChart({ categories, series, ticks, markerEvery = 1, 
   const [hovered, setHovered] = useState(null);
   const scale = useMemo(() => createTickScale(ticks), [ticks]);
   const plotHeight = ROW_GAP * (ticks.length - 1);
-  const height = TOP_PAD + plotHeight + LABEL_GAP + LABEL_HEIGHT + 2;
+  const legendTop = TOP_PAD + plotHeight + LABEL_GAP + LABEL_HEIGHT + LEGEND_GAP;
+  const height = legendTop + LEGEND_HEIGHT;
 
   const option = useMemo(() => {
     const last = ticks.length - 1;
@@ -142,9 +136,27 @@ export default function LineChart({ categories, series, ticks, markerEvery = 1, 
           return `<div class="chart-tooltip chart-tooltip--centered"><p class="chart-tooltip__title">${escapeHtml(categories[index])}</p>${rows}</div>`;
         },
       }),
+      // Legend icons are ECharts' own line-plus-marker glyphs, drawn from each series' colour and symbol.
+      legend: {
+        show: true,
+        selectedMode: false,
+        padding: 0,
+        left: 'center',
+        top: legendTop,
+        itemWidth: 16,
+        itemHeight: 8,
+        itemGap: 16,
+        textStyle: {
+          fontFamily: cssVar('--font-body', 'sans-serif'),
+          fontSize: 12,
+          lineHeight: 18,
+          color: cssVar('--color-text-body', '#4b4d4f'),
+        },
+        data: series.map((s) => s.name),
+      },
       series: [...lines, overlay],
     };
-  }, [categories, series, ticks, scale, plotHeight, markerEvery, markerOffset, valueFormat, hovered]);
+  }, [categories, series, ticks, scale, plotHeight, legendTop, markerEvery, markerOffset, valueFormat, hovered]);
 
   const events = useMemo(
     () => ({
@@ -160,22 +172,6 @@ export default function LineChart({ categories, series, ticks, markerEvery = 1, 
   return (
     <div className="line-chart">
       <EChart option={option} onEvents={events} style={{ height }} ariaLabel="Monthly savings trend line chart" />
-
-      <ul className="line-chart__legend">
-        {series.map((s) => (
-          <li key={s.key}>
-            {s.marker === 'circle' ? (
-              <img src={LEGEND_ICONS.circle} alt="" width="16" height="16" />
-            ) : (
-              <span className="line-chart__legend-shape" aria-hidden="true">
-                <img src={LEGEND_ICONS[s.marker]} alt="" width="12" height="2" />
-                <span style={{ background: s.color }} />
-              </span>
-            )}
-            {s.name}
-          </li>
-        ))}
-      </ul>
 
       <table className="visually-hidden">
         <caption>Monthly savings trend data</caption>
