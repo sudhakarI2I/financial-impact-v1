@@ -1,10 +1,13 @@
-import { useState } from 'react';
-import { arcPath, polar } from '../../utils/chartUtils.js';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import EChart from './EChart.js';
+import { cssVar } from './echarts.js';
 import './DonutChart.css';
 
 /**
- * Donut chart with leader-line labels, drawn from data.
+ * Donut chart with elbow leader-line labels (ECharts pie).
  * slices: [{ key, name, value, color }]
+ * startAngle: degrees clockwise from 12 o'clock where the first slice starts.
+ * activeKey / onActiveChange: optional controlled highlight, shared with an external legend or table.
  */
 export default function DonutChart({
   slices,
@@ -21,80 +24,96 @@ export default function DonutChart({
   const [localActive, setLocalActive] = useState(null);
   const active = activeKey !== undefined ? activeKey : localActive;
   const setActive = onActiveChange || setLocalActive;
+  const chartRef = useRef(null);
 
   const total = slices.reduce((sum, slice) => sum + slice.value, 0);
-  const cx = width / 2;
-  const cy = height / 2;
+  const activeSlice = slices.find((slice) => slice.key === active);
 
-  let angle = startAngle;
-  const arcs = slices.map((slice) => {
-    const share = slice.value / total;
-    const start = angle;
-    const end = angle + share * 360;
-    angle = end;
-    const mid = (start + end) / 2;
-    const anchor = polar(cx, cy, outerRadius + 2, mid);
-    const elbow = polar(cx, cy, outerRadius + 26, mid);
-    const rightSide = elbow.x >= cx;
-    const labelX = elbow.x + (rightSide ? 16 : -16);
-    return { ...slice, share, start, end, anchor, elbow, rightSide, labelX };
-  });
+  const option = useMemo(() => {
+    const font = cssVar('--font-title', 'sans-serif');
+    const textColor = cssVar('--color-text', '#323334');
+    const centerText = (id, y, text, weight, size) => ({
+      type: 'text',
+      id,
+      left: 'center',
+      top: height / 2 + y - size / 2,
+      silent: true,
+      style: { text, fill: textColor, font: `${weight} ${size}px ${font}`, textAlign: 'center' },
+    });
 
-  const activeArc = arcs.find((arc) => arc.key === active);
+    return {
+      animationDurationUpdate: 150,
+      series: [
+        {
+          type: 'pie',
+          radius: [innerRadius, outerRadius],
+          center: ['50%', '50%'],
+          startAngle: 90 - startAngle,
+          clockwise: true,
+          avoidLabelOverlap: true,
+          data: slices.map((slice) => ({ name: slice.name, value: slice.value, itemStyle: { color: slice.color } })),
+          itemStyle: { borderColor: '#fff', borderWidth: 2 },
+          label: {
+            position: 'outside',
+            formatter: '{b}',
+            color: textColor,
+            fontFamily: font,
+            fontSize: 12,
+            distanceToLabelLine: 4,
+          },
+          labelLine: { length: 24, length2: 16, lineStyle: { color: '#8c8c8c', width: 1 } },
+          emphasis: { scale: true, scaleSize: 4, focus: 'self', label: { fontWeight: 'normal' } },
+          blur: { itemStyle: { opacity: 0.4 }, label: { opacity: 1 }, labelLine: { lineStyle: { opacity: 1 } } },
+        },
+      ],
+      graphic: {
+        elements: [
+          centerText('center-name', -8, activeSlice ? activeSlice.name : '', 400, 12),
+          centerText('center-value', 12, activeSlice ? formatValue(activeSlice, activeSlice.value / total) : '', 700, 14),
+        ],
+      },
+    };
+  }, [slices, outerRadius, innerRadius, height, startAngle, activeSlice, formatValue, total]);
+
+  // Keep the chart's highlight in step with `active`, whichever side (chart, legend or table) set it.
+  useEffect(() => {
+    const chart = chartRef.current;
+    if (!chart) return;
+    chart.dispatchAction({ type: 'downplay', seriesIndex: 0 });
+    const index = slices.findIndex((slice) => slice.key === active);
+    if (index >= 0) chart.dispatchAction({ type: 'highlight', seriesIndex: 0, dataIndex: index });
+  }, [active, slices]);
+
+  const events = useMemo(
+    () => ({
+      mouseover: (event) => setActive(slices[event.dataIndex]?.key ?? null),
+      mouseout: () => setActive(null),
+    }),
+    [slices, setActive],
+  );
 
   return (
-    <svg
-      className="donut-chart"
-      width={width}
-      height={height}
-      viewBox={`0 0 ${width} ${height}`}
-      role="img"
-      aria-label={ariaLabel}
-    >
-      {arcs.map((arc) => (
-        <path
-          key={arc.key}
-          d={arcPath(cx, cy, arc.key === active ? outerRadius + 4 : outerRadius, innerRadius, arc.start, arc.end)}
-          fill={arc.color}
-          stroke="#fff"
-          strokeWidth="2"
-          className={active && arc.key !== active ? 'donut-chart__slice donut-chart__slice--dimmed' : 'donut-chart__slice'}
-          onMouseEnter={() => setActive(arc.key)}
-          onMouseLeave={() => setActive(null)}
-        >
-          <title>{`${arc.name}: ${formatValue(arc, arc.share)}`}</title>
-        </path>
-      ))}
-
-      {arcs.map((arc) => (
-        <g key={`label-${arc.key}`} className="donut-chart__label" aria-hidden="true">
-          <polyline
-            points={`${arc.anchor.x},${arc.anchor.y} ${arc.elbow.x},${arc.elbow.y} ${arc.labelX},${arc.elbow.y}`}
-            fill="none"
-            stroke="#8c8c8c"
-            strokeWidth="1"
-          />
-          <text
-            x={arc.labelX + (arc.rightSide ? 4 : -4)}
-            y={arc.elbow.y}
-            textAnchor={arc.rightSide ? 'start' : 'end'}
-            dominantBaseline="middle"
-          >
-            {arc.name}
-          </text>
-        </g>
-      ))}
-
-      {activeArc && (
-        <g className="donut-chart__center" aria-hidden="true">
-          <text x={cx} y={cy - 8} textAnchor="middle">
-            {activeArc.name}
-          </text>
-          <text x={cx} y={cy + 12} textAnchor="middle" className="donut-chart__center-value">
-            {formatValue(activeArc, activeArc.share)}
-          </text>
-        </g>
-      )}
-    </svg>
+    <div className="donut-chart">
+      <EChart
+        option={option}
+        onEvents={events}
+        onReady={(chart) => {
+          chartRef.current = chart;
+        }}
+        style={{ width, height, maxWidth: '100%' }}
+        ariaLabel={ariaLabel}
+      />
+      <table className="visually-hidden">
+        <caption>{ariaLabel}</caption>
+        <tbody>
+          {slices.map((slice) => (
+            <tr key={slice.key}>
+              <th scope="row">{slice.name}</th>
+              <td>{formatValue(slice, slice.value / total)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

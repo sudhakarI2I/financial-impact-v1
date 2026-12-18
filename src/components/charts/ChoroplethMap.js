@@ -1,102 +1,91 @@
-import { useMemo, useRef, useState } from 'react';
-import { geoPath } from 'd3-geo';
+import { useMemo, useState } from 'react';
 import { feature } from 'topojson-client';
 import usStates from 'us-atlas/states-albers-10m.json';
+import EChart from './EChart.js';
+import echarts, { cssVar, escapeHtml, tooltipBase } from './echarts.js';
 import './ChoroplethMap.css';
 
-// us-atlas ships the states already projected (Albers USA, Alaska and Hawaii inset) into a 975x610 box.
-const VIEW_WIDTH = 975;
-const VIEW_HEIGHT = 610;
-const path = geoPath();
-const STATES = feature(usStates, usStates.objects.states).features.map((state) => ({
-  name: state.properties.name,
-  d: path(state),
-}));
+// us-atlas ships the states already projected (Albers USA, Alaska and Hawaii inset) into a 975x610 box,
+// so ECharts gets an identity projection: coordinates are used as screen space, y pointing down.
+const MAP_NAME = 'us-states-albers';
+const STATES = feature(usStates, usStates.objects.states);
+echarts.registerMap(MAP_NAME, STATES);
+const STATE_NAMES = STATES.features.map((state) => state.properties.name);
+const IDENTITY = { project: (point) => point, unproject: (point) => point };
 
 function formatMillions(value) {
   return `$${value.toFixed(1)}M`;
 }
 
 /**
- * US choropleth: each state is filled by the tier its value falls in; states with no value are
- * "outside footprint". Hovering or focusing a state shows its value; hovering a legend entry
- * highlights that tier.
+ * US choropleth (ECharts map): each state is filled by the tier its value falls in; states with no
+ * value are "outside footprint". Hovering a state shows its value; hovering a legend entry highlights
+ * that tier.
  */
 export default function ChoroplethMap({ values, tiers, outside, ariaLabel }) {
-  const wrapRef = useRef(null);
-  const [hover, setHover] = useState(null); // { name, x, y }
   const [activeTier, setActiveTier] = useState(null);
 
   const states = useMemo(
     () =>
-      STATES.map((state) => {
-        const value = values[state.name];
+      STATE_NAMES.map((name) => {
+        const value = values[name];
         const tier = value == null ? outside : tiers.find((t) => value <= t.max);
-        return { ...state, value, tier };
+        return { name, value, tier };
       }),
     [values, tiers, outside],
   );
 
-  const hovered = hover && states.find((s) => s.name === hover.name);
+  const option = useMemo(() => {
+    const surface = cssVar('--color-surface', '#ffffff');
+    const byName = new Map(states.map((state) => [state.name, state]));
 
-  function showAt(name, clientX, clientY) {
-    const box = wrapRef.current.getBoundingClientRect();
-    setHover({ name, x: clientX - box.left, y: clientY - box.top });
-  }
-
-  function showAtElement(name, element) {
-    const r = element.getBoundingClientRect();
-    showAt(name, r.left + r.width / 2, r.top + r.height / 2);
-  }
-
-  // The hovered state is drawn again on top so its outline is not hidden by neighbours.
-  const ranked = [...states.filter((s) => s.tier.key !== activeTier), ...states.filter((s) => s.tier.key === activeTier)];
+    return {
+      animationDurationUpdate: 150,
+      tooltip: tooltipBase({
+        trigger: 'item',
+        formatter: ({ name }) => {
+          const state = byName.get(name);
+          if (!state) return '';
+          const detail = state.value != null
+            ? `<strong>${formatMillions(state.value)}</strong>&nbsp;savings`
+            : escapeHtml(outside.label);
+          return `<div class="chart-tooltip"><p class="chart-tooltip__title">${escapeHtml(name)}</p><p class="chart-tooltip__row"><span class="chart-tooltip__swatch" style="background:${state.tier.fill}"></span>${detail}</p></div>`;
+        },
+      }),
+      series: [
+        {
+          type: 'map',
+          map: MAP_NAME,
+          projection: IDENTITY,
+          roam: false,
+          selectedMode: false,
+          left: 0,
+          right: 0,
+          top: 0,
+          bottom: 0,
+          label: { show: false },
+          itemStyle: { areaColor: outside.fill, borderColor: surface, borderWidth: 1 },
+          emphasis: { label: { show: false } },
+          data: states.map((state) => {
+            const dimmed = activeTier && state.tier.key !== activeTier;
+            return {
+              name: state.name,
+              value: state.value,
+              itemStyle: { areaColor: state.tier.fill, opacity: dimmed ? 0.3 : 1 },
+              emphasis: {
+                itemStyle: { areaColor: state.tier.fill, borderColor: cssVar('--color-text', '#323334'), borderWidth: 1.5 },
+              },
+            };
+          }),
+        },
+      ],
+    };
+  }, [states, outside, activeTier]);
 
   return (
     <div className="choropleth">
-      <div className="choropleth__plot" ref={wrapRef}>
-        <svg
-          className="choropleth__svg"
-          viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
-          role="img"
-          aria-label={ariaLabel}
-          onMouseLeave={() => setHover(null)}
-        >
-          {ranked.map((state) => {
-            const dimmed = activeTier && state.tier.key !== activeTier;
-            const inFootprint = state.value != null;
-            return (
-              <path
-                key={state.name}
-                d={state.d}
-                fill={state.tier.fill}
-                className={`choropleth__state${dimmed ? ' choropleth__state--dimmed' : ''}`}
-                tabIndex={inFootprint ? 0 : undefined}
-                aria-label={inFootprint ? `${state.name}: ${formatMillions(state.value)}` : undefined}
-                onMouseMove={(event) => showAt(state.name, event.clientX, event.clientY)}
-                onFocus={(event) => showAtElement(state.name, event.currentTarget)}
-                onBlur={() => setHover(null)}
-              />
-            );
-          })}
-          {hovered && <path d={hovered.d} className="choropleth__outline" aria-hidden="true" />}
-        </svg>
-
-        {hovered && (
-          <div className="choropleth__tooltip" style={{ left: hover.x, top: hover.y - 12 }} role="presentation">
-            <p className="choropleth__tooltip-title">{hovered.name}</p>
-            <p className="choropleth__tooltip-row">
-              <span className="choropleth__swatch choropleth__swatch--small" style={{ background: hovered.tier.fill }} />
-              {hovered.value != null ? (
-                <>
-                  <strong>{formatMillions(hovered.value)}</strong>&nbsp;savings
-                </>
-              ) : (
-                outside.label
-              )}
-            </p>
-          </div>
-        )}
+      <div className="choropleth__plot">
+        <EChart option={option} className="choropleth__chart" ariaLabel={ariaLabel} />
       </div>
 
       <ul className="choropleth__legend">

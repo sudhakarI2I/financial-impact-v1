@@ -10,67 +10,9 @@
   margin: 0 auto;
 }
 
-.choropleth__svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* 1px surface gap between neighbouring states. */
-.choropleth__state {
-  stroke: var(--color-surface);
-  stroke-width: 1;
-  stroke-linejoin: round;
-  transition: opacity 0.15s ease;
-}
-
-.choropleth__state[tabindex] {
-  cursor: pointer;
-}
-
-.choropleth__state:focus {
-  outline: none;
-}
-
-.choropleth__state--dimmed {
-  opacity: 0.3;
-}
-
-.choropleth__outline {
-  fill: none;
-  stroke: var(--color-text);
-  stroke-width: 1.5;
-  pointer-events: none;
-}
-
-.choropleth__tooltip {
-  position: absolute;
-  z-index: 2;
-  transform: translate(-50%, -100%);
-  padding: 5px 12px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  box-shadow: var(--shadow-md);
-  pointer-events: none;
-}
-
-.choropleth__tooltip p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.5;
-  white-space: nowrap;
-  color: var(--color-text);
-}
-
-.choropleth__tooltip-title {
-  font-weight: 700;
-}
-
-.choropleth__tooltip-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+/* Same aspect as the us-atlas 975x610 projection box. */
+.choropleth__chart {
+  aspect-ratio: 975 / 610;
 }
 
 /* Legend — Figma: 22px rounded swatches with a 1px tier border, 20px label text. */
@@ -105,10 +47,4 @@
   height: 18px;
   border: 1px solid transparent;
   border-radius: 4px;
-}
-
-.choropleth__swatch--small {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
 }

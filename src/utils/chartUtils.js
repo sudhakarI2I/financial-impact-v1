@@ -30,7 +30,7 @@ export function formatTick(value) {
   return `$${value}M`;
 }
 
-/** Tracks the rendered width of an element so SVG charts can lay out in pixels. */
+/** Tracks the rendered width of an element so charts can lay out in pixels. */
 export function useElementWidth(initial = 0) {
   const ref = useRef(null);
   const [width, setWidth] = useState(initial);
@@ -47,27 +47,4 @@ export function useElementWidth(initial = 0) {
   }, []);
 
   return [ref, width];
-}
-
-/** Point on a circle, angle in degrees measured clockwise from 12 o'clock. */
-export function polar(cx, cy, r, angleDeg) {
-  const rad = ((angleDeg - 90) * Math.PI) / 180;
-  return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
-}
-
-/** SVG path for a donut slice. */
-export function arcPath(cx, cy, outerR, innerR, startDeg, endDeg) {
-  const sweep = endDeg - startDeg;
-  const large = sweep > 180 ? 1 : 0;
-  const o1 = polar(cx, cy, outerR, startDeg);
-  const o2 = polar(cx, cy, outerR, endDeg);
-  const i1 = polar(cx, cy, innerR, endDeg);
-  const i2 = polar(cx, cy, innerR, startDeg);
-  return [
-    `M ${o1.x} ${o1.y}`,
-    `A ${outerR} ${outerR} 0 ${large} 1 ${o2.x} ${o2.y}`,
-    `L ${i1.x} ${i1.y}`,
-    `A ${innerR} ${innerR} 0 ${large} 0 ${i2.x} ${i2.y}`,
-    'Z',
-  ].join(' ');
 }

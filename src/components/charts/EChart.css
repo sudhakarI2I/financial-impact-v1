@@ -1,0 +1,56 @@
+.echart {
+  position: relative;
+  width: 100%;
+}
+
+/* Tooltip card shared by every chart (ECharts places it; this styles the HTML formatter output). */
+.chart-tooltip {
+  min-width: 140px;
+  padding: 5px 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-body);
+  color: var(--color-text);
+}
+
+.chart-tooltip p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.chart-tooltip--centered {
+  min-width: 0;
+  text-align: center;
+}
+
+.chart-tooltip--centered p {
+  font-size: 14px;
+}
+
+.chart-tooltip__title {
+  font-weight: 700;
+}
+
+.chart-tooltip__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-tooltip__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.chart-tooltip__swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
