@@ -1,0 +1,84 @@
+/* Shared table styles, moved unchanged from the Financial Impact analytics table. */
+.data-table__scroll {
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+.data-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-family: var(--font-title);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.data-table th,
+.data-table td {
+  height: 56px;
+  padding: 8px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  vertical-align: top;
+}
+
+.data-table th {
+  padding: 8px 4px;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.data-table th button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.5;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.data-table th button:hover {
+  color: var(--color-text);
+}
+
+.data-table th button:focus-visible {
+  outline: 2px solid #2169d9;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.data-table:not(.data-table--icon-sort) th[aria-sort='ascending'] button::after {
+  content: ' ▲';
+  font-size: 9px;
+}
+
+.data-table:not(.data-table--icon-sort) th[aria-sort='descending'] button::after {
+  content: ' ▼';
+  font-size: 9px;
+}
+
+.data-table .is-left {
+  text-align: left;
+}
+
+.data-table .is-center {
+  text-align: center;
+}
+
+.data-table .is-strong {
+  font-weight: 700;
+}
+
+.data-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.data-table__empty {
+  text-align: center;
+  color: var(--color-text-muted);
+}

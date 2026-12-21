@@ -1,0 +1,85 @@
+/* Claims-specific additions on top of the shared table (components/common/DataTable.css). */
+/* Figma: the grid sits on a plain white panel with square corners, no outline and no shadow. */
+.claims-table__frame {
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.claims-table__scroll {
+  border-radius: 0;
+  scrollbar-color: #4b4d4f transparent;
+}
+
+.claims-table__scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.claims-table__scroll::-webkit-scrollbar-thumb {
+  background: #4b4d4f;
+  border-radius: 999px;
+}
+
+.claims-table__scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.claims-table {
+  background: var(--color-surface);
+}
+
+/* Rows centre their content vertically (two-line provider names sit beside one-line cells). */
+.claims-table td {
+  vertical-align: middle;
+}
+
+.claims-table th {
+  height: 48px;
+  padding: 8px 6px;
+}
+
+.claims-table th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.claims-table__sort-icon {
+  flex: none;
+}
+
+.claims-table__select {
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.claims-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.claims-table tbody tr.is-selected {
+  background: #fafafa;
+}
+
+/* "Initial Recommendation" — small outlined buttons (Approve / Hold / Pending). */
+.claims-table__action {
+  min-width: 72px;
+  height: 28px;
+  padding: 0 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid #4b4d4f;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.claims-table__action:hover {
+  background: #f4f6f8;
+}
+
+.claims-table__action:focus-visible {
+  outline: 2px solid #2169d9;
+  outline-offset: 2px;
+}

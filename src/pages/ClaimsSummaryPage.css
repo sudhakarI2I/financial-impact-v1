@@ -1,31 +1,84 @@
+/* Same column as Financial Impact: 1032px beside the expanded navigation, 1296px with it collapsed.
+   Figma keeps a grey gutter on the right as wide as the gap beside the navigation (45px, 40px collapsed),
+   so the content never runs to the window edge on narrower screens. */
 .claims-summary {
   display: flex;
   flex-direction: column;
   gap: 16px;
   max-width: 1032px;
+  margin-right: 45px;
 }
 
-.claims-summary__empty {
+.app__body--nav-collapsed .claims-summary {
+  max-width: 1296px;
+  margin-right: 40px;
+}
+
+@media (max-width: 960px) {
+  .claims-summary,
+  .app__body--nav-collapsed .claims-summary {
+    margin-right: 0;
+  }
+}
+
+.claims-summary__filters,
+.claims-summary__results {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 64px 24px;
-  text-align: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.claims-summary__filters {
+  scroll-margin-top: 16px;
+}
+
+/* With the filter panel open, the panel and the "Filters applied" bar form one card (Figma): square top
+   corners, no gap between them, and the bar closes the card with rounded bottom corners. */
+.claims-summary__filters.is-open {
+  gap: 0;
   background: var(--color-surface);
-  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  border-radius: 0 0 8px 8px;
+  box-shadow: var(--shadow-sm);
 }
 
-.claims-summary__empty-title {
-  margin: 0;
-  font-family: var(--font-title);
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--color-text);
+.claims-summary__filters.is-open .local-filters {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.claims-summary__empty-text {
+.claims-summary__filters.is-open .applied-filters,
+.claims-summary__filters.is-open .applied-filters.is-expanded {
+  border: 0;
+  border-radius: 0 0 8px 8px;
+  box-shadow: none;
+}
+
+.claims-summary__filters.is-open .applied-filters__bar {
+  border-radius: 0 0 8px 8px;
+}
+
+.claims-summary__filters.is-open .applied-filters.is-expanded .applied-filters__bar {
+  border-radius: 0;
+}
+
+.claims-summary__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.claims-summary__count {
   margin: 0;
   font-size: 14px;
+  line-height: 1.5;
   color: var(--color-text-body);
+}
+
+.claims-summary__count strong {
+  font-weight: 700;
+  color: var(--color-interactive);
 }
