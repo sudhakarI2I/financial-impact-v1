@@ -110,7 +110,7 @@ export const claimsColumns = [
   { key: 'recipientName', label: 'Recipient Name', width: 130, align: 'center' },
   { key: 'dateOfService', label: 'Date of Service', width: 100, sort: 'date' },
   { key: 'service', label: 'Service', width: 132, align: 'center' },
-  { key: 'recommendation', label: ['Initial', 'Recommendation'], width: 112, align: 'center', type: 'action', sortable: false },
+  { key: 'recommendation', label: ['Initial', 'Recommendation'], width: 124, align: 'center', type: 'action', sortable: false },
 ];
 
 // The ten rows shown in the design.

@@ -41,6 +41,10 @@
   font-weight: 600;
 }
 
+.applied-filters__chevron {
+  color: #4b4d4f;
+}
+
 .applied-filters.is-expanded .applied-filters__chevron {
   transform: rotate(180deg);
 }

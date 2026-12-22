@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import Button from '../controls/Button.js';
 import Checkbox from '../controls/Checkbox.js';
 import SearchInput from '../controls/SearchInput.js';
-import chevronDownIcon from '../../assets/icons/chevron-down.svg';
+import ExportMenu from './ExportMenu.js';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import { CHEVRON } from '../controls/iconSizes.js';
 import './TableToolbar.css';
 
 /** Row above the claims grid: search, Export and an "Options" menu that shows or hides columns. */
-export default function TableToolbar({ search, onSearchChange, onExport, columns, hiddenColumns, onHiddenColumnsChange }) {
+export default function TableToolbar({ search, onSearchChange, onExport, exportSummary, columns, hiddenColumns, onHiddenColumnsChange }) {
   const menuRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -36,9 +38,9 @@ export default function TableToolbar({ search, onSearchChange, onExport, columns
   return (
     <div className="table-toolbar">
       <SearchInput value={search} onChange={onSearchChange} placeholder="Search" label="Search claims" />
-      <Button onClick={onExport}>Export</Button>
+      <ExportMenu onExport={onExport} summary={exportSummary} />
       <div className="table-toolbar__menu" ref={menuRef}>
-        <Button iconAfter={chevronDownIcon} onClick={() => setMenuOpen((value) => !value)} aria-haspopup="true" aria-expanded={menuOpen}>
+        <Button iconAfter={<KeyboardArrowDownIcon sx={CHEVRON} />} onClick={() => setMenuOpen((value) => !value)} aria-haspopup="true" aria-expanded={menuOpen}>
           Options
         </Button>
         {menuOpen && (

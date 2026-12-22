@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import Button from '../controls/Button.js';
-import filterIcon from '../../assets/icons/filter.svg';
-import chevronDownIcon from '../../assets/icons/chevron-down.svg';
-import closeIcon from '../../assets/icons/close.svg';
-import pencilIcon from '../../assets/icons/pencil.svg';
+import FilterAltOutlinedIcon from '@mui/icons-material/FilterAltOutlined';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import CloseIcon from '@mui/icons-material/Close';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import { chipText, chipTitle, isFilterSet } from './filterUtils.js';
+import { CHEVRON, ICON } from '../controls/iconSizes.js';
 import './AppliedFiltersBar.css';
 
 /**
@@ -33,11 +34,11 @@ export default function AppliedFiltersBar({ groups, values, expanded, onExpanded
         aria-expanded={expanded}
         aria-controls="applied-filters-body"
       >
-        <img src={filterIcon} alt="" width="16" height="16" />
+        <FilterAltOutlinedIcon sx={ICON} />
         <span className="applied-filters__count">
           {count} {count === 1 ? 'Filter' : 'Filters'} applied
         </span>
-        <img className="applied-filters__chevron" src={chevronDownIcon} alt="" width="16" height="16" />
+        <KeyboardArrowDownIcon className="applied-filters__chevron" sx={CHEVRON} />
       </button>
 
       {expanded && (
@@ -57,7 +58,7 @@ export default function AppliedFiltersBar({ groups, values, expanded, onExpanded
                 </button>
               ))}
             </div>
-            <Button variant="subtle" icon={pencilIcon} onClick={onModify}>
+            <Button variant="subtle" icon={<EditOutlinedIcon sx={{ fontSize: 16 }} />} onClick={onModify}>
               Modify
             </Button>
           </div>
@@ -80,7 +81,7 @@ export default function AppliedFiltersBar({ groups, values, expanded, onExpanded
                       onClick={() => onRemove(field.key)}
                       aria-label={`Remove ${field.chipLabel || field.label} filter`}
                     >
-                      <img src={closeIcon} alt="" width="12" height="12" />
+                      <CloseIcon sx={{ fontSize: 12 }} />
                     </button>
                   </li>
                 ))}

@@ -1,63 +1,135 @@
-/* Claims-specific additions on top of the shared table (components/common/DataTable.css). */
+/* Figma look for the MUI DataGrid. Rules start at the frame so they outrank MUI's own styles. */
 /* Figma: the grid sits on a plain white panel with square corners, no outline and no shadow. */
 .claims-table__frame {
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   background: var(--color-surface);
 }
 
-.claims-table__scroll {
+.claims-table__frame .claims-table.MuiDataGrid-root {
+  --DataGrid-t-color-border-base: var(--color-border);
+  --DataGrid-t-header-background-base: var(--color-surface);
+  font-family: var(--font-title);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 0;
   border-radius: 0;
-  scrollbar-color: #4b4d4f transparent;
 }
 
-.claims-table__scroll::-webkit-scrollbar {
-  height: 6px;
-}
-
-.claims-table__scroll::-webkit-scrollbar-thumb {
-  background: #4b4d4f;
-  border-radius: 999px;
-}
-
-.claims-table__scroll::-webkit-scrollbar-track {
+/* Header */
+.claims-table__frame .claims-table .MuiDataGrid-columnHeader {
+  padding: 8px 6px;
   background: transparent;
 }
 
-.claims-table {
-  background: var(--color-surface);
+.claims-table__label {
+  white-space: nowrap;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-text-muted);
 }
 
-/* Rows centre their content vertically (two-line provider names sit beside one-line cells). */
-.claims-table td {
-  vertical-align: middle;
+/* Labels wider than their Figma column run into the padding instead of being cut off, and the
+   sorted one wraps so its arrows fit. */
+.claims-table__frame .claims-table .MuiDataGrid-columnHeader--sorted .claims-table__label {
+  white-space: normal;
 }
 
-.claims-table th {
-  height: 48px;
-  padding: 8px 6px;
+.claims-table__frame .claims-table .MuiDataGrid-columnHeader,
+.claims-table__frame .claims-table .MuiDataGrid-columnHeaderDraggableContainer,
+.claims-table__frame .claims-table .MuiDataGrid-columnHeaderTitleContainer,
+.claims-table__frame .claims-table .MuiDataGrid-columnHeaderTitleContainerContent {
+  overflow: visible;
 }
 
-.claims-table th button {
-  display: inline-flex;
+.claims-table__two-line {
+  text-align: center;
+}
+
+.claims-table__frame .claims-table .MuiDataGrid-columnHeader:hover .claims-table__label {
+  color: var(--color-text);
+}
+
+.claims-table__frame .claims-table .MuiDataGrid-columnHeader--sortable {
+  cursor: pointer;
+}
+
+.claims-table__frame .claims-table .MuiDataGrid-columnSeparator {
+  display: none;
+}
+
+.claims-table__frame .claims-table .MuiDataGrid-sortButton {
+  padding: 0;
+  margin-left: 4px;
+  background: transparent;
+}
+
+/* Cells centre their content vertically (two-line provider names sit beside one-line cells). */
+.claims-table__frame .claims-table .MuiDataGrid-cell {
+  display: flex;
   align-items: center;
-  gap: 4px;
+  min-height: 56px;
+  padding: 8px;
+  line-height: 1.5;
 }
 
-.claims-table__sort-icon {
-  flex: none;
+/* MUI's filler cell at the end of a row must stay 0 wide, or the grid scrolls sideways for nothing. */
+.claims-table__frame .claims-table .MuiDataGrid-cellEmpty {
+  padding: 0;
 }
 
-.claims-table__select {
-  margin-right: 8px;
-  vertical-align: middle;
+.claims-table__frame .claims-table .MuiDataGrid-cell--textCenter {
+  justify-content: center;
+  text-align: center;
 }
 
-.claims-table tbody tr:last-child td {
-  border-bottom: 0;
+.claims-table__frame .claims-table .MuiDataGrid-cell.is-strong {
+  font-weight: 700;
 }
 
-.claims-table tbody tr.is-selected {
+.claims-table__frame .claims-table .MuiDataGrid-row:hover,
+.claims-table__frame .claims-table .MuiDataGrid-row.Mui-selected,
+.claims-table__frame .claims-table .MuiDataGrid-row.Mui-selected:hover {
   background: #fafafa;
+}
+
+/* Tick boxes */
+.claims-table__frame .claims-table .claims-table__column-box {
+  flex: none;
+  margin-right: 6px;
+}
+
+.claims-table__frame .claims-table .MuiDataGrid-cell.is-picked {
+  background: #f0f5fc;
+}
+
+.claims-table__frame .claims-table .MuiDataGrid-columnHeaderCheckbox,
+.claims-table__frame .claims-table .MuiDataGrid-cellCheckbox {
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.claims-table__frame .claims-table .MuiCheckbox-root {
+  padding: 0;
+  color: #767676;
+}
+
+.claims-table__frame .claims-table .MuiCheckbox-root.Mui-checked,
+.claims-table__frame .claims-table .MuiCheckbox-root.MuiCheckbox-indeterminate {
+  color: var(--color-interactive);
+}
+
+.claims-table__frame .claims-table .MuiCheckbox-root svg {
+  font-size: 20px;
+}
+
+/* Slim dark scrollbar */
+.claims-table__frame .claims-table .MuiDataGrid-scrollbar--horizontal {
+  scrollbar-color: #4b4d4f transparent;
+  scrollbar-width: thin;
 }
 
 /* "Initial Recommendation" — small outlined buttons (Approve / Hold / Pending). */

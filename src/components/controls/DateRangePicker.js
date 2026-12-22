@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import calendarIcon from '../../assets/icons/calendar.svg';
-import chevronRightIcon from '../../assets/icons/chevron-right.svg';
+import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import { CHEVRON } from './iconSizes.js';
 import './DateRangePicker.css';
 
 const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
@@ -116,20 +117,20 @@ export default function DateRangePicker({ id, value, onChange, placeholder = 'Se
         aria-expanded={open}
       >
         <span className="date-range__value">{label || placeholder}</span>
-        <img src={calendarIcon} alt="" width="16" height="16" />
+        <CalendarTodayOutlinedIcon className="date-range__icon" sx={{ fontSize: 16 }} />
       </button>
 
       {open && (
         <div className="date-range__popover" role="dialog" aria-label="Choose start and end dates">
           <div className="date-range__header">
             <button type="button" className="icon-button date-range__nav" onClick={() => shiftMonth(-1)} aria-label="Previous month">
-              <img className="date-range__prev" src={chevronRightIcon} alt="" width="16" height="16" />
+              <ChevronRightIcon className="date-range__prev" sx={CHEVRON} />
             </button>
             <span className="date-range__month">
               {MONTHS[view.month]} {view.year}
             </span>
             <button type="button" className="icon-button date-range__nav" onClick={() => shiftMonth(1)} aria-label="Next month">
-              <img src={chevronRightIcon} alt="" width="16" height="16" />
+              <ChevronRightIcon sx={CHEVRON} />
             </button>
           </div>
 

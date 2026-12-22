@@ -3,9 +3,11 @@ import Button from '../controls/Button.js';
 import SearchInput from '../controls/SearchInput.js';
 import FormField, { SelectInput, TextInput } from '../controls/FormField.js';
 import DateRangePicker from '../controls/DateRangePicker.js';
-import filterIcon from '../../assets/icons/filter.svg';
-import chevronDownIcon from '../../assets/icons/chevron-down.svg';
-import refreshIcon from '../../assets/icons/refresh.svg';
+import ExportMenu from './ExportMenu.js';
+import FilterAltOutlinedIcon from '@mui/icons-material/FilterAltOutlined';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import { CHEVRON, ICON } from '../controls/iconSizes.js';
 import './LocalFiltersPanel.css';
 
 function FilterControl({ field, id, value, onChange }) {
@@ -29,6 +31,7 @@ export default function LocalFiltersPanel({
   onApply,
   onClearAll,
   onExport,
+  exportSummary,
 }) {
   const [category, setCategory] = useState('all');
   const [collapsedGroups, setCollapsedGroups] = useState({});
@@ -36,10 +39,10 @@ export default function LocalFiltersPanel({
   const toolbar = (
     <div className="local-filters__toolbar">
       <SearchInput value={search} onChange={onSearchChange} placeholder="Search anything" />
-      <Button icon={filterIcon} active={open} onClick={() => onOpenChange(!open)} aria-expanded={open} aria-controls="local-filters-body">
+      <Button icon={<FilterAltOutlinedIcon sx={ICON} />} active={open} onClick={() => onOpenChange(!open)} aria-expanded={open} aria-controls="local-filters-body">
         Filters
       </Button>
-      <Button onClick={onExport}>Export</Button>
+      <ExportMenu onExport={onExport} summary={exportSummary} />
     </div>
   );
 
@@ -56,11 +59,11 @@ export default function LocalFiltersPanel({
         </h2>
         <div className="local-filters__header-actions">
           <button type="button" className="link-button local-filters__clear" onClick={onClearAll}>
-            <img src={refreshIcon} alt="" width="14" height="14" />
+            <RefreshIcon sx={{ fontSize: 14 }} />
             Clear Filters
           </button>
           <button type="button" className="icon-button local-filters__collapse" onClick={() => onOpenChange(false)} aria-label="Hide filters">
-            <img src={chevronDownIcon} alt="" width="16" height="16" />
+            <KeyboardArrowDownIcon sx={CHEVRON} />
           </button>
         </div>
       </header>
@@ -95,7 +98,7 @@ export default function LocalFiltersPanel({
                     aria-expanded={!collapsed}
                   >
                     <span className="filter-group__title">{group.label}</span>
-                    <img className="filter-group__chevron" src={chevronDownIcon} alt="" width="16" height="16" />
+                    <KeyboardArrowDownIcon className="filter-group__chevron" sx={CHEVRON} />
                   </button>
                   {!collapsed && (
                     <div className="filter-group__fields">

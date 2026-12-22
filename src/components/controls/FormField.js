@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import chevronDownIcon from '../../assets/icons/chevron-down.svg';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import './FormField.css';
 
 /** Label stacked above a control. `children` receives the generated id for the control. */
@@ -26,7 +26,7 @@ export function SelectInput({ id, value, options, onChange, placeholder = 'Selec
           </option>
         ))}
       </select>
-      <img className="form-select__chevron" src={chevronDownIcon} alt="" width="16" height="16" />
+      <KeyboardArrowDownIcon className="form-select__chevron" sx={{ fontSize: 20 }} />
     </div>
   );
 }

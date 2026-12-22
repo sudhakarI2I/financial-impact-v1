@@ -1,4 +1,4 @@
-import searchIcon from '../../assets/icons/search.svg';
+import SearchIcon from '@mui/icons-material/Search';
 import './SearchInput.css';
 
 /** Full-width search box with a leading magnifier ("Search anything"). */
@@ -6,7 +6,7 @@ export default function SearchInput({ value, onChange, placeholder = 'Search', l
   return (
     <label className={`search-input ${className}`.trim()}>
       <span className="visually-hidden">{label || placeholder}</span>
-      <img className="search-input__icon" src={searchIcon} alt="" width="16" height="16" />
+      <SearchIcon className="search-input__icon" sx={{ fontSize: 18 }} />
       <input
         type="search"
         className="search-input__field"

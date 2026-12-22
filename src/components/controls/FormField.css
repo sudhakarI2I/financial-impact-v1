@@ -46,7 +46,8 @@
 .form-select__chevron {
   position: absolute;
   top: 50%;
-  right: 12px;
+  right: 10px;
   transform: translateY(-50%);
+  color: #4b4d4f;
   pointer-events: none;
 }

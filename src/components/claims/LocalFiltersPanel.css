@@ -48,11 +48,12 @@
 }
 
 .local-filters__collapse {
+  color: #4b4d4f;
   width: 24px;
   height: 24px;
 }
 
-.local-filters__collapse img {
+.local-filters__collapse svg {
   transform: rotate(180deg);
 }
 
@@ -138,6 +139,10 @@
   font-weight: 700;
   line-height: 1.5;
   color: #002677;
+}
+
+.filter-group__chevron {
+  color: #4b4d4f;
 }
 
 .filter-group__header.is-collapsed .filter-group__chevron {

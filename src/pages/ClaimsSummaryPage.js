@@ -6,6 +6,7 @@ import TableToolbar from '../components/claims/TableToolbar.js';
 import ClaimsTable from '../components/claims/ClaimsTable.js';
 import Checkbox from '../components/controls/Checkbox.js';
 import { emptyValue } from '../components/claims/filterUtils.js';
+import { exportClaims, sortClaims } from '../components/claims/exportClaims.js';
 import { claimsPageInfo, filterGroups, initialFilterValues, claimsColumns, claimsRows } from '../data/claimsSummaryData.js';
 import './ClaimsSummaryPage.css';
 
@@ -22,19 +23,6 @@ function matchesSearch(row, term) {
   return Object.values(row).some((value) => String(value).toLowerCase().includes(needle));
 }
 
-function downloadCsv(columns, rows) {
-  const escape = (value) => `"${String(value).replace(/"/g, '""')}"`;
-  const header = columns.map((col) => escape(Array.isArray(col.label) ? col.label.join(' ') : col.label));
-  const lines = rows.map((row) => columns.map((col) => escape(row[col.key])).join(','));
-  const blob = new Blob([[header.join(','), ...lines].join('\n')], { type: 'text/csv;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'claims-summary.csv';
-  link.click();
-  URL.revokeObjectURL(url);
-}
-
 export default function ClaimsSummaryPage() {
   const filtersRef = useRef(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -46,6 +34,8 @@ export default function ClaimsSummaryPage() {
   const [hiddenColumns, setHiddenColumns] = useState(() => new Set());
   const [selectSpecific, setSelectSpecific] = useState(false);
   const [selectedIds, setSelectedIds] = useState(() => new Set());
+  const [selectedColumns, setSelectedColumns] = useState(() => new Set());
+  const [sortModel, setSortModel] = useState([{ field: 'claimId', sort: 'asc' }]);
 
   const visibleColumns = claimsColumns.filter((col) => !hiddenColumns.has(col.key));
 
@@ -91,7 +81,15 @@ export default function ClaimsSummaryPage() {
     requestAnimationFrame(() => filtersRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   };
 
-  const exportRows = () => downloadCsv(visibleColumns, selectSpecific && selectedIds.size ? rows.filter((row) => selectedIds.has(row.claimId)) : rows);
+  // Export covers the ticked claims (including any the current search hides) and the ticked columns.
+  // With no claims ticked it takes every claim shown; with no columns ticked, every visible column.
+  const tickedRows = claimsRows.filter((row) => selectedIds.has(row.claimId));
+  const tickedColumns = visibleColumns.filter((col) => selectedColumns.has(col.key));
+  const exportRows = tickedRows.length ? tickedRows : rows;
+  const exportColumns = tickedColumns.length ? tickedColumns : visibleColumns;
+  const plural = (count, word) => `${numberFormat.format(count)} ${word}${count === 1 ? '' : 's'}`;
+  const exportSummary = `${plural(exportRows.length, 'claim')}, ${plural(exportColumns.length, 'column')}`;
+  const handleExport = (format) => exportClaims(format, exportColumns, sortClaims(exportRows, claimsColumns, sortModel));
 
   return (
     <div className="claims-summary">
@@ -108,7 +106,8 @@ export default function ClaimsSummaryPage() {
           onSearchChange={setGlobalSearch}
           onApply={applyFilters}
           onClearAll={() => clearKeys(allFields.map((field) => field.key))}
-          onExport={exportRows}
+          onExport={handleExport}
+          exportSummary={exportSummary}
         />
 
         <AppliedFiltersBar
@@ -128,7 +127,8 @@ export default function ClaimsSummaryPage() {
           <TableToolbar
             search={tableSearch}
             onSearchChange={setTableSearch}
-            onExport={exportRows}
+            onExport={handleExport}
+            exportSummary={exportSummary}
             columns={claimsColumns}
             hiddenColumns={hiddenColumns}
             onHiddenColumnsChange={setHiddenColumns}
@@ -143,7 +143,10 @@ export default function ClaimsSummaryPage() {
             checked={selectSpecific}
             onChange={(checked) => {
               setSelectSpecific(checked);
-              if (!checked) setSelectedIds(new Set());
+              if (!checked) {
+                setSelectedIds(new Set());
+                setSelectedColumns(new Set());
+              }
             }}
             label="Select Specific"
           />
@@ -155,6 +158,10 @@ export default function ClaimsSummaryPage() {
           selectable={selectSpecific}
           selectedIds={selectedIds}
           onSelectionChange={setSelectedIds}
+          selectedColumns={selectedColumns}
+          onSelectedColumnsChange={setSelectedColumns}
+          sortModel={sortModel}
+          onSortModelChange={setSortModel}
         />
       </section>
     </div>
